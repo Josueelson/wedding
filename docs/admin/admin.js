@@ -305,7 +305,7 @@ document.addEventListener('alpine:init', () => {
                 if (this.filter === 'pending' && g.status !== 'pending') return false;
                 if (this.filter === 'awaiting' && !(g.status === 'pending' && g.shared_at)) return false;
                 if (this.filter === 'unshared' && g.shared_at) return false;
-                if (this.sideFilter && g.side !== this.sideFilter) return false;
+                if (this.sideFilter && String(g.side || '').trim().toLowerCase() !== this.sideFilter) return false;
                 if (!q) return true;
                 return norm([g.title, g.full_name, g.table_name, g.category, g.email].join(' ')).includes(q)
                     || (digits.length >= 3 && String(g.phone || '').replace(/\D/g, '').includes(digits));
