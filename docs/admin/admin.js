@@ -42,7 +42,7 @@ document.addEventListener('alpine:init', () => {
         loading: false, loadErr: null, lastLoad: 0,
         event: null, drinks: [], guests: [],
         tab: 'home',
-        q: '', filter: 'all', sort: 'name', catFilter: '',
+        q: '', filter: 'all', sort: 'name', sideFilter: '',
         drinkView: 'drink', expandedDrink: null, bookFilter: 'all',
         sd: {}, sdOrig: '{}', sec: '',
         saving: false, toasts: [], _tid: 0,
@@ -160,7 +160,7 @@ document.addEventListener('alpine:init', () => {
             lsSet('wedding_admin_tab', 'guests');
             this.filter = f;
             this.q = '';
-            this.catFilter = '';
+            this.sideFilter = '';
             scrollTo({ top: 0 });
         },
         isOpen(name) { return this.stack.includes(name); },
@@ -305,7 +305,7 @@ document.addEventListener('alpine:init', () => {
                 if (this.filter === 'pending' && g.status !== 'pending') return false;
                 if (this.filter === 'awaiting' && !(g.status === 'pending' && g.shared_at)) return false;
                 if (this.filter === 'unshared' && g.shared_at) return false;
-                if (this.catFilter && g.category !== this.catFilter) return false;
+                if (this.sideFilter && g.side !== this.sideFilter) return false;
                 if (!q) return true;
                 return norm([g.title, g.full_name, g.table_name, g.category, g.email].join(' ')).includes(q)
                     || (digits.length >= 3 && String(g.phone || '').replace(/\D/g, '').includes(digits));

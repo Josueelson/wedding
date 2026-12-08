@@ -221,9 +221,11 @@
                         <option value="table">Tri : par table</option>
                         <option value="recent">Tri : plus récents</option>
                     </select>
-                    <select class="input !min-h-[40px] !py-1.5 !text-sm flex-1" x-model="catFilter" aria-label="Catégorie" x-show="categories.length">
-                        <option value="">Toutes catégories</option>
-                        <template x-for="c in categories" :key="c"><option :value="c" x-text="c"></option></template>
+                    <select class="input !min-h-[40px] !py-1.5 !text-sm flex-1" x-model="sideFilter" aria-label="Côté">
+                        <option value="">Tous les côtés</option>
+                        <option value="groom">Côté marié</option>
+                        <option value="bride">Côté mariée</option>
+                        <option value="both">Les deux côtés</option>
                     </select>
                 </div>
 
@@ -258,7 +260,7 @@
                     <i class="fa-regular fa-face-smile-beam text-4xl text-[#C6A667]"></i>
                     <p class="font-semibold text-stone-700" x-text="guests.length ? 'Aucun résultat' : 'Aucun invité pour le moment'"></p>
                     <p class="text-sm" x-text="guests.length ? 'Essayez un autre filtre ou une autre recherche.' : 'Ajoutez votre premier invité avec le bouton +, ou importez votre liste.'"></p>
-                    <button x-show="guests.length" class="btn btn-ghost btn-sm" @click="q = ''; filter = 'all'; catFilter = ''">Réinitialiser les filtres</button>
+                    <button x-show="guests.length" class="btn btn-ghost btn-sm" @click="q = ''; filter = 'all'; sideFilter = ''">Réinitialiser les filtres</button>
                 </div>
 
                 <button class="fab" @click="openForm()" aria-label="Ajouter un invité"><i class="fa-solid fa-plus"></i></button>
